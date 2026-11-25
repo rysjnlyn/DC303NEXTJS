@@ -26,13 +26,13 @@ const projects = [
 
 export default function ProjectsPage() {
   return (
-    <main className="p-8">
+    <main className="mx-auto w-full max-w-2xl p-8">
       <h1 className="text-3xl font-bold">Projects</h1>
-      <ul>
+      <ul className="mt-6 space-y-4">
         {projects.map((project) => (
-          <li key={project.id}>
-            <h2 className="text-xl font-semibold">{project.name}</h2>
-            <p>{project.description}</p>
+          <li key={project.id} className="rounded-lg border border-gray-300 p-4">
+            <h2 className="text-xl font-semibold text-blue-600">{project.name}</h2>
+            <p className="mt-1">{project.description}</p>
           </li>
         ))}
       </ul>
