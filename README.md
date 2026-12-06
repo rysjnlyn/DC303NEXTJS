@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lab 1: Personal Site with Next.js
 
-## Getting Started
+My personal site built with Next.js. Pages: Home, About, Projects, and a page for each project (`/projects/[slug]`).
 
-First, run the development server:
+Run it with `npm run dev` and open http://localhost:3000.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Try these URLs:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `/projects` shows the list of my projects
+- `/projects/cleartrack` shows one project (after a 2-second demo delay so the loading screen can be seen)
+- `/projects/broken` triggers the error screen
+- `/projects/anything-else` shows the not-found screen
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Answers
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**1. Why do we `await params` in Next.js 16?**
 
-## Learn More
+In Next.js 16, `params` is a Promise, not a plain object. Next.js may not know the route values yet when it starts rendering the page, so the page has to wait for them with `await` before it can use `slug`.
 
-To learn more about Next.js, take a look at the following resources:
+**2. When does `loading.tsx` show, and when does `error.tsx` show?**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`loading.tsx` shows while the page is still waiting to finish, like in my project during the 2-second delay. When the page is ready, it replaces the loading screen. `error.tsx` shows when something throws an error while the page is rendering, like visiting `/projects/broken`. It replaces the page with the error message and the Try again button.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**3. Why must `error.tsx` start with `"use client"`?**
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+An error boundary needs to keep track of the error and react to what the user does. The Try again button uses `onClick` and `retry`, and only Client Components can do that. Server Components cannot handle clicks.
